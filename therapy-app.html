@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>DysphagiaCare | Swallow Therapy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #d4dfed 0%, #c2d0e2 100%);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+
+        .instructions {
+            width: 280px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(2px);
+            border-radius: 36px;
+            padding: 24px 20px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .instructions h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e4a76;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 12px;
+        }
+
+        .step {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 22px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            background: #2c6e9e;
+            color: white;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e2f3e;
+            margin-bottom: 4px;
+        }
+
+        .step-content p {
+            font-size: 12px;
+            color: #5b6f8c;
+            line-height: 1.4;
+        }
+
+        .step-icon {
+            margin-top: 6px;
+            font-size: 11px;
+            color: #2c6e9e;
+        }
+
+        .tip-box {
+            background: #eef3fc;
+            border-radius: 20px;
+            padding: 14px;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #1e4a6e;
+            border-left: 3px solid #2c6e9e;
+        }
+
+        .phone {
+            width: 380px;
+            background: #ffffff;
+            border-radius: 44px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+        }
+
+        .phone-content {
+            overflow-y: auto;
+            max-height: 680px;
+            scrollbar-width: thin;
+        }
+
+        .phone-content::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .status {
+            padding: 14px 24px 6px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1e293b;
+            background: white;
+        }
+
+        .header {
+            padding: 4px 24px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e4a76, #2c6e9e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .device-badge {
+            background: #eef2f8;
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #1e4a76;
+        }
+
+        .badge-neck {
+            background: #e6f0fa;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #2c6e9e;
+        }
+
+        .card {
+            margin: 8px 16px;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 14px 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            border: 1px solid #edf2f7;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .card-header i {
+            font-size: 18px;
+            color: #2c6e9e;
+        }
+
+        .card-header h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1e2f3e;
+        }
+
+        .intensity-selector {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 8px 0;
+        }
+
+        .level-btn {
+            flex: 1;
+            background: #f1f5f9;
+            border: none;
+            padding: 10px 0;
+            border-radius: 28px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #5e7e9e;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .level-btn .level-num {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .level-btn .level-name {
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        .level-btn.active {
+            background: #2c6e9e;
+            color: white;
+            box-shadow: 0 2px 8px rgba(44, 110, 158, 0.3);
+        }
+
+        .stim-indicator {
+            margin-top: 10px;
+            font-size: 11px;
+            color: #5e7e9e;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            justify-content: center;
+            padding: 6px;
+            background: #f8fafc;
+            border-radius: 30px;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 10px;
+            margin: 0 16px;
+        }
+
+        .stat {
+            flex: 1;
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 10px 0;
+            text-align: center;
+            border: 1px solid #edf2f7;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1e3a5f;
+        }
+
+        .stat-label {
+            font-size: 9px;
+            font-weight: 500;
+            color: #7c8ea0;
+            margin-top: 2px;
+        }
+
+        .muscle-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .muscle-card {
+            text-align: center;
+            background: #fafcff;
+            border-radius: 16px;
+            padding: 8px 6px;
+            border: 1px solid #eef2f8;
+        }
+
+        .muscle-name-sm {
+            font-size: 10px;
+            font-weight: 700;
+            color: #2c4c6e;
+            margin-bottom: 6px;
+        }
+
+        .strength-badge {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 14px;
+            background: #eef3fc;
+        }
+
+        .weak-hint {
+            background: #fef4e8;
+            border-radius: 16px;
+            padding: 8px 10px;
+            font-size: 11px;
+            text-align: center;
+            color: #c26b2e;
+            margin-top: 8px;
+        }
+
+        .exercise-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e4a6e;
+            margin-bottom: 4px;
+        }
+
+        .exercise-desc {
+            font-size: 12px;
+            color: #5f7d9c;
+            line-height: 1.35;
+        }
+
+        .rep-action {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #eff3f8;
+        }
+
+        .rep-btn {
+            background: #eef3fc;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #2c6e9e;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .feedback {
+            background: #f0f6fe;
+            border-radius: 18px;
+            padding: 10px 14px;
+            margin: 8px 16px 12px;
+            font-size: 12px;
+            color: #1e4a6e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 10px;
+            margin: 8px 16px 16px;
+        }
+
+        .primary-btn {
+            flex: 1;
+            background: #2c6e9e;
+            border: none;
+            padding: 12px 0;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .secondary-btn {
+            flex: 1;
+            background: #f1f5f9;
+            border: none;
+            padding: 12px 0;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #4b6b8a;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 9px;
+            color: #9aafc7;
+            padding: 0 16px 16px;
+        }
+
+        @media (max-width: 750px) {
+            body {
+                flex-direction: column;
+                padding: 20px;
+            }
+            .instructions {
+                width: 380px;
+                order: 2;
+            }
+            .phone {
+                order: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="instructions">
+        <h2><i class="fas fa-info-circle"></i> How to use</h2>
+        
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h4>Set stimulation level</h4>
+                <p>Choose 1-5 (Low → High). Higher levels = stronger muscle recruitment.</p>
+                <div class="step-icon"><i class="fas fa-sliders-h"></i> Start Low, work at Medium (3), use High for a challenge</div>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h4>Perform a swallow</h4>
+                <p>Tap <strong>Swallow</strong> button to simulate muscle contraction. Each swallow strengthens suprahyoid muscles.</p>
+                <div class="step-icon"><i class="fas fa-hand-peace"></i> Coordinate with actual swallowing motion</div>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h4>Log exercises</h4>
+                <p>Use <strong>+1 Rep</strong> to track each exercise repetition. Separate from swallow counter.</p>
+                <div class="step-icon"><i class="fas fa-dumbbell"></i> Different tracker for exercises vs swallows</div>
+            </div>
+        </div>
+        
+        <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+                <h4>Track progress</h4>
+                <p>Muscle circles show strength for Mylohyoid, Geniohyoid, Digastric, Stylohyoid.</p>
+                <div class="step-icon"><i class="fas fa-chart-line"></i> Higher % = stronger hyolaryngeal elevation</div>
+            </div>
+        </div>
+        
+        <div class="tip-box">
+            <i class="fas fa-lightbulb"></i> <strong>Dysphagia tip:</strong> The suprahyoid muscles (Mylohyoid, Geniohyoid, Digastric, Stylohyoid) lift the hyoid bone and larynx during swallowing — key for airway protection.
+        </div>
+    </div>
+
+    <div class="phone">
+        <div class="phone-content">
+            <div class="status">
+                <span>9:41</span>
+                <span><i class="fas fa-bolt"></i> Swallow Therapy</span>
+            </div>
+            
+            <div class="header">
+                <h1>DysphagiaCare</h1>
+                <div class="device-badge"><i class="fas fa-waveform"></i> NMES</div>
+            </div>
+
+            <!-- Intensity Card - Low to High -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-microchip"></i>
+                    <h3>Electrical Stimulation</h3>
+                    <span class="badge-neck"><i class="fas fa-chart-line"></i> Low → High</span>
+                </div>
+                <div class="intensity-selector" id="intensitySelector">
+                    <button class="level-btn" data-level="1"><span class="level-num">1</span><span class="level-name">Very Low</span></button>
+                    <button class="level-btn" data-level="2"><span class="level-num">2</span><span class="level-name">Low</span></button>
+                    <button class="level-btn active" data-level="3"><span class="level-num">3</span><span class="level-name">Medium</span></button>
+                    <button class="level-btn" data-level="4"><span class="level-num">4</span><span class="level-name">High</span></button>
+                    <button class="level-btn" data-level="5"><span class="level-num">5</span><span class="level-name">Very High</span></button>
+                </div>
+                <div class="stim-indicator" id="stimMode">
+                    <i class="fas fa-charging-station"></i> Level 3: Medium · Good firm squeeze
+                </div>
+            </div>
+
+            <!-- Stats Row - Swallows + Exercise Reps + Timer -->
+            <div class="stats-row">
+                <div class="stat">
+                    <div class="stat-number" id="swallowCount">0</div>
+                    <div class="stat-label">SWALLOWS</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="exerciseReps">0</div>
+                    <div class="stat-label">EXERCISE REPS</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="sessionTime">0:00</div>
+                    <div class="stat-label">SESSION</div>
+                </div>
+            </div>
+
+            <!-- Suprahyoid Muscles -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-simple"></i>
+                    <h3>Suprahyoid Muscles</h3>
+                    <span class="badge-neck"><i class="fas fa-arrow-up"></i> Hyoid lifters</span>
+                </div>
+                <div id="muscleVisual"></div>
+                <div id="weakHint" class="weak-hint">
+                    <i class="fas fa-bullseye"></i> Loading...
+                </div>
+            </div>
+
+            <!-- Exercise Prescription -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-dumbbell"></i>
+                    <h3>Prescribed Exercise</h3>
+                </div>
+                <div id="exerciseArea">
+                    <div class="exercise-name">Mendelsohn Maneuver</div>
+                    <div class="exercise-desc">Hold swallow at peak elevation for 2-3 seconds</div>
+                </div>
+                <div class="rep-action">
+                    <span style="font-size: 12px; color: #6c86a0;"><i class="fas fa-hand-peace"></i> Log exercise rep</span>
+                    <button class="rep-btn" id="logRepBtn"><i class="fas fa-plus"></i> +1 Rep</button>
+                </div>
+            </div>
+
+            <div class="feedback" id="feedbackArea">
+                <i class="fas fa-comment"></i>
+                <span id="feedbackText">Tap "Swallow" to begin therapy</span>
+            </div>
+
+            <div class="action-row">
+                <button class="primary-btn" id="swallowBtn"><i class="fas fa-apple-alt"></i> Swallow</button>
+                <button class="secondary-btn" id="resetBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+            </div>
+
+            <div class="footer">
+                <i class="fas fa-brain"></i> Dysphagia rehab · Suprahyoid focus · Low → High stim
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== APP STATE ==========
+        let totalSwallows = 0;
+        let totalExerciseReps = 0;
+        let swallowTimestamps = [];
+        let sessionStart = Date.now();
+        let currentIntensity = 3;
+        
+        // Suprahyoid muscles (key for swallowing)
+        let muscles = {
+            "Mylohyoid": { strength: 52, function: "Floor of mouth, elevates hyoid" },
+            "Geniohyoid": { strength: 48, function: "Pulls hyoid forward & upward" },
+            "Digastric": { strength: 44, function: "Anterior belly lifts hyoid" },
+            "Stylohyoid": { strength: 56, function: "Elevates & retracts hyoid" }
+        };
+        
+        // Expanded exercise library with specific dysphagia exercises
+        const exerciseLibrary = [
+            { name: "Mendelsohn Maneuver", desc: "Swallow and hold at peak elevation for 2-3 seconds. Feel larynx lift and stay up.", target: "All suprahyoids, especially Mylohyoid & Geniohyoid" },
+            { name: "Effortful Swallow", desc: "Swallow as hard as you can, squeezing all throat muscles. Imagine swallowing a golf ball.", target: "All suprahyoids, pharyngeal constrictors" },
+            { name: "Shaker Exercise", desc: "Lie flat, lift head to look at toes without raising shoulders. Hold 10-30 sec.", target: "Geniohyoid, Digastric, laryngeal opening" },
+            { name: "Chin Tuck Against Resistance", desc: "Tuck chin down while pressing against a rolled towel or hand. Hold 5 sec.", target: "Mylohyoid, Geniohyoid" },
+            { name: "Masako Maneuver", desc: "Hold tongue tip between teeth while swallowing. Strengthens pharyngeal wall.", target: "Posterior pharyngeal wall, Digastric" },
+            { name: "Head Lift (Shaker Variation)", desc: "Lift head while lying down, hold for 30-60 seconds.", target: "Geniohyoid, Digastric" }
+        ];
+        
+        // Map exercises to weakest muscle
+        const exerciseMap = {
+            "Mylohyoid": [exerciseLibrary[0], exerciseLibrary[3], exerciseLibrary[1]],
+            "Geniohyoid": [exerciseLibrary[2], exerciseLibrary[4], exerciseLibrary[0]],
+            "Digastric": [exerciseLibrary[2], exerciseLibrary[5], exerciseLibrary[1]],
+            "Stylohyoid": [exerciseLibrary[0], exerciseLibrary[1], exerciseLibrary[3]]
+        };
+        
+        const levelNames = {
+            1: { name: "Very Low", feel: "gentle tingle" },
+            2: { name: "Low", feel: "soft pull" },
+            3: { name: "Medium", feel: "good firm squeeze" },
+            4: { name: "High", feel: "strong tug" },
+            5: { name: "Very High", feel: "max intensity" }
+        };
+        
+        // DOM elements
+        const intensityBtns = document.querySelectorAll('.level-btn');
+        const stimModeSpan = document.getElementById('stimMode');
+        const swallowCountSpan = document.getElementById('swallowCount');
+        const exerciseRepsSpan = document.getElementById('exerciseReps');
+        const sessionTimeSpan = document.getElementById('sessionTime');
+        const muscleVisualDiv = document.getElementById('muscleVisual');
+        const weakHintDiv = document.getElementById('weakHint');
+        const exerciseArea = document.getElementById('exerciseArea');
+        const feedbackTextSpan = document.getElementById('feedbackText');
+        const swallowBtn = document.getElementById('swallowBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const logRepBtn = document.getElementById('logRepBtn');
+        
+        function getWeakest() {
+            let entries = Object.entries(muscles).map(([key, data]) => [key, data.strength]);
+            return entries.reduce((a, b) => a[1] < b[1] ? a : b);
+        }
+        
+        function getMuscleColor(strength) {
+            if (strength < 45) return { bg: "#e08d6e20", border: "#e08d6e", text: "#c26b2e" };
+            if (strength < 65) return { bg: "#6c9ebf20", border: "#6c9ebf", text: "#4a7c9e" };
+            return { bg: "#5a9e6e20", border: "#5a9e6e", text: "#3e7a54" };
+        }
+        
+        function updateMuscleUI() {
+            let html = `<div class="muscle-grid">`;
+            for (let [name, data] of Object.entries(muscles)) {
+                let strength = data.strength;
+                let colors = getMuscleColor(strength);
+                html += `
+                    <div class="muscle-card">
+                        <div class="muscle-name-sm">${name}</div>
+                        <div class="strength-badge" style="background: ${colors.bg}; border: 2px solid ${colors.border}; color: ${colors.text};">${Math.round(strength)}</div>
+                        <div style="font-size: 8px; color: #8aa0bc; margin-top: 4px;">${data.function}</div>
+                    </div>
+                `;
+            }
+            html += `</div>`;
+            muscleVisualDiv.innerHTML = html;
+            
+            let weakest = getWeakest();
+            let muscleKey = weakest[0];
+            let advice = "";
+            if (muscleKey === "Mylohyoid") advice = "Floor of mouth weakness. Practice Mendelsohn & chin tucks.";
+            else if (muscleKey === "Geniohyoid") advice = "Hyoid advancement weak. Try Shaker exercise & effortful swallows.";
+            else if (muscleKey === "Digastric") advice = "Anterior hyoid lift weak. Focus on head lifts & effortful swallows.";
+            else advice = "Hyoid retraction weak. Practice Mendelsohn maneuver.";
+            
+            weakHintDiv.innerHTML = `<i class="fas fa-bullseye"></i> <strong>Weakest: ${muscleKey}</strong> (${Math.round(weakest[1])}%) · ${advice}`;
+        }
+        
+        function updateExercise() {
+            let weakest = getWeakest();
+            let muscleKey = weakest[0];
+            let exercisesForMuscle = exerciseMap[muscleKey] || exerciseLibrary;
+            // Rotate based on exercise rep count for variety
+            let exerciseIndex = (totalExerciseReps % exercisesForMuscle.length);
+            let ex = exercisesForMuscle[exerciseIndex];
+            
+            exerciseArea.innerHTML = `
+                <div class="exercise-name">${ex.name}</div>
+                <div class="exercise-desc">${ex.desc}</div>
+                <div style="font-size: 10px; margin-top: 8px; color: #6c86a0; background: #f0f5fa; padding: 6px; border-radius: 12px;">
+                    <i class="fas fa-bullseye"></i> Targets: ${ex.target} · Strengthens ${muscleKey} (${Math.round(muscles[muscleKey].strength)}%)
+                </div>
+            `;
+        }
+        
+        function updateFeedback(message) {
+            feedbackTextSpan.innerHTML = message;
+        }
+        
+        function updateSPM() {
+            let now = Date.now();
+            swallowTimestamps = swallowTimestamps.filter(t => now - t < 60000);
+            // Show swallows per minute in feedback but not as main stat
+        }
+        
+        function formatTime(seconds) {
+            let mins = Math.floor(seconds / 60);
+            let secs = seconds % 60;
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        function updateTimer() {
+            let elapsed = Math.floor((Date.now() - sessionStart) / 1000);
+            sessionTimeSpan.innerText = formatTime(elapsed);
+        }
+        
+        function triggerSwallow() {
+            totalSwallows++;
+            swallowCountSpan.innerText = totalSwallows;
+            swallowTimestamps.push(Date.now());
+            updateSPM();
+            
+            let weakest = getWeakest();
+            let muscleKey = weakest[0];
+            let gain = (currentIntensity / 5) * 2.2;
+            let newStrength = Math.min(muscles[muscleKey].strength + gain, 96);
+            muscles[muscleKey].strength = Math.round(newStrength);
+            
+            if (currentIntensity >= 4) {
+                let entries = Object.entries(muscles);
+                let sorted = [...entries].sort((a,b) => a[1].strength - b[1].strength);
+                let secondWeakest = sorted[1];
+                if (secondWeakest && secondWeakest[0] !== muscleKey) {
+                    muscles[secondWeakest[0]].strength = Math.min(muscles[secondWeakest[0]].strength + (gain * 0.5), 92);
+                    muscles[secondWeakest[0]].strength = Math.round(muscles[secondWeakest[0]].strength);
+                }
+            }
+            
+            updateMuscleUI();
+            updateExercise();
+            
+            let levelInfo = levelNames[currentIntensity];
+            let milestoneMsg = "";
+            if (totalSwallows === 5) milestoneMsg = " 🌟 5 swallows!";
+            else if (totalSwallows === 10) milestoneMsg = " 🎉 10 swallows!";
+            else if (totalSwallows === 20) milestoneMsg = " 🏆 20 swallows!";
+            
+            updateFeedback(`✓ Swallow! +${gain.toFixed(1)}% in ${muscleKey}. Level ${currentIntensity}: ${levelInfo.name} (${levelInfo.feel})${milestoneMsg}`);
+            
+            swallowBtn.style.transform = "scale(0.96)";
+            setTimeout(() => { swallowBtn.style.transform = ""; }, 120);
+        }
+        
+        function triggerExerciseRep() {
+            totalExerciseReps++;
+            exerciseRepsSpan.innerText = totalExerciseReps;
+            
+            let weakest = getWeakest();
+            let muscleKey = weakest[0];
+            // Exercise reps give a smaller boost than swallows, but still effective
+            let gain = (currentIntensity / 5) * 1.5;
+            let newStrength = Math.min(muscles[muscleKey].strength + gain, 96);
+            muscles[muscleKey].strength = Math.round(newStrength);
+            
+            updateMuscleUI();
+            updateExercise();
+            
+            let levelInfo = levelNames[currentIntensity];
+            updateFeedback(`✓ Exercise rep! +${gain.toFixed(1)}% in ${muscleKey}. Keep going! (${totalExerciseReps} total reps)`);
+            
+            logRepBtn.style.transform = "scale(0.96)";
+            setTimeout(() => { logRepBtn.style.transform = ""; }, 120);
+        }
+        
+        function setIntensity(level) {
+            currentIntensity = level;
+            
+            intensityBtns.forEach(btn => {
+                if (parseInt(btn.dataset.level) === level) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            
+            let levelInfo = levelNames[level];
+            let intensityPercent = (level / 5) * 100;
+            stimModeSpan.innerHTML = `<i class="fas fa-charging-station"></i> Level ${level}: ${levelInfo.name} · ${levelInfo.feel} · ${Math.round(intensityPercent)}% output`;
+            
+            updateFeedback(`Level ${level}: ${levelInfo.name} — ${levelInfo.feel}`);
+        }
+        
+        function resetSession() {
+            totalSwallows = 0;
+            totalExerciseReps = 0;
+            swallowTimestamps = [];
+            swallowCountSpan.innerText = "0";
+            exerciseRepsSpan.innerText = "0";
+            sessionStart = Date.now();
+            
+            muscles = {
+                "Mylohyoid": { strength: 52, function: "Floor of mouth, elevates hyoid" },
+                "Geniohyoid": { strength: 48, function: "Pulls hyoid forward & upward" },
+                "Digastric": { strength: 44, function: "Anterior belly lifts hyoid" },
+                "Stylohyoid": { strength: 56, function: "Elevates & retracts hyoid" }
+            };
+            
+            updateMuscleUI();
+            updateExercise();
+            updateFeedback("Session reset. Ready for swallow therapy.");
+            
+            resetBtn.style.transform = "scale(0.96)";
+            setTimeout(() => { resetBtn.style.transform = ""; }, 120);
+        }
+        
+        setInterval(() => {
+            updateTimer();
+            updateSPM();
+        }, 1000);
+        
+        intensityBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                setIntensity(parseInt(btn.dataset.level));
+            });
+        });
+        
+        swallowBtn.addEventListener('click', triggerSwallow);
+        resetBtn.addEventListener('click', resetSession);
+        logRepBtn.addEventListener('click', triggerExerciseRep);
+        
+        function init() {
+            setIntensity(3);
+            updateMuscleUI();
+            updateExercise();
+            updateFeedback("Ready. Tap 'Swallow' for NMES-assisted swallows, or '+1 Rep' to log exercises.");
+            sessionStart = Date.now();
+            updateTimer();
+        }
+        
+        init();
+    </script>
+</body>
+</html>
